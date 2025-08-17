@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.9
+    container_name: elasticsearch
+    environment:
+      # 设置为单节点模式，适合开发和学习
+      - discovery.type=single-node
+      # 启用xpack安全功能
+      - xpack.security.enabled=true
+      # 设置内置用户elastic的密码
+      - ELASTIC_PASSWORD=elasticsearch123
+      # ES8 新增：禁用SSL（开发环境）
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+      # 设置JVM堆内存大小
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      # 设置集群名称
+      - cluster.name=docker-cluster
+      # 设置节点名称
+      - node.name=node-1
+    ports:
+      # 映射Elasticsearch REST API端口
+      - "9200:9200"
+      # 映射节点间通信端口
+      - "9300:9300"
+    volumes:
+      # 持久化数据存储
+      - ./config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+      - ./data:/usr/share/elasticsearch/data
+      - ./plugins:/usr/share/elasticsearch/plugins
+    networks:
+      - elastic
+    # 设置内存限制
+    mem_limit: 1g
+    # 健康检查
+    healthcheck:
+      test: ["CMD-SHELL", "curl -u elastic:elasticsearch123 -f http://localhost:9200 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # 可选：添加Kibana用于可视化界面
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.9
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      # ES8: 使用kibana_system用户而不是elastic超级用户
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=kibana123
+      # 设置Kibana界面语言为中文
+      - I18N_LOCALE=zh-CN
+    ports:
+      - "5601:5601"
+    networks:
+      - elastic
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5601 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  elasticsearch_data:
+    driver: local
+
+networks:
+  elastic:
+    driver: bridge

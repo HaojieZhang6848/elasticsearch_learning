@@ -1,0 +1,37 @@
+{
+    "configurations": [
+        {
+            "name": "create_index",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/code/create_index.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/code"
+            },
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "put_documents",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/code/put_documents.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/code"
+            },
+            "cwd": "${workspaceFolder}",
+        },
+         {
+            "name": "delete_documents",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/code/delete_documents.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/code"
+            },
+            "cwd": "${workspaceFolder}",
+        }
+    ]
+}

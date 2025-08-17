@@ -1,0 +1,5 @@
+es-deploy/data
+es-deploy/plugins
+es-deploy/elasticsearch-analysis-ik-8.17.9.zip
+.idea
+data/hotels.csv
