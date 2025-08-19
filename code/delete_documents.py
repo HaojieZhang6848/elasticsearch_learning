@@ -54,54 +54,6 @@ def delete_all_documents(es: Elasticsearch):
     
     print(f"\n删除操作完成，总共删除了 {total_deleted} 条文档")
 
-def delete_documents_by_category(es: Elasticsearch, category: str):
-    """删除指定类别索引中的所有文档"""
-    if category not in INDEX_MAPPINGS:
-        print(f"错误: 不支持的类别 '{category}'")
-        print(f"支持的类别: {list(INDEX_MAPPINGS.keys())}")
-        return
-    
-    index_name = f'{INDEX_PREFIX_1}_{category}'
-    
-    try:
-        # 检查索引是否存在
-        if not es.indices.exists(index=index_name):
-            print(f"索引不存在: {index_name}")
-            return
-        
-        # 先查询当前文档数量
-        count_result = es.count(index=index_name)
-        doc_count = count_result['count']
-        print(f"索引 {index_name} 当前有 {doc_count} 条文档")
-        
-        if doc_count == 0:
-            print(f"索引 {index_name} 中没有文档需要删除")
-            return
-        
-        # 删除所有文档 - ES8语法更新
-        delete_result = es.delete_by_query(
-            index=index_name,
-            query={
-                "match_all": {}
-            },
-            wait_for_completion=True,
-            refresh=True
-        )
-        
-        deleted_count = delete_result.get('deleted', 0)
-        print(f"成功删除索引 {index_name} 中的 {deleted_count} 条文档")
-        
-        # 验证删除结果
-        verify_result = es.count(index=index_name)
-        remaining_count = verify_result['count']
-        if remaining_count == 0:
-            print(f"验证成功: 索引 {index_name} 中已无文档")
-        else:
-            print(f"警告: 索引 {index_name} 中仍有 {remaining_count} 条文档")
-            
-    except Exception as e:
-        print(f"删除索引 {index_name} 中的文档时发生错误: {e}")
-
 def show_document_counts(es: Elasticsearch):
     """显示所有索引的文档数量"""
     print("当前各索引文档数量:")

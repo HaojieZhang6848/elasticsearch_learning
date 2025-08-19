@@ -60,6 +60,26 @@ INDEX_MAPPINGS = {
                 'year': {'type': 'integer'}
             }
         }
+    },
+    'hotel': {
+        'mappings': {
+            'properties': {
+                'countryCode': {'type': 'keyword'},
+                'countryName': {'type': 'keyword'},
+                'cityName': {'type': 'text', 'analyzer': 'standard'},
+                'hotelCode': {'type': 'keyword'},
+                'hotelRating': {'type': 'keyword'},
+                'address': {'type': 'text', 'analyzer': 'standard'},
+                'attractions': {'type': 'text', 'analyzer': 'standard'},
+                'description': {'type': 'text', 'analyzer': 'standard'},
+                'faxNumber': {'type': 'keyword'},
+                'hotelFacilities': {'type': 'text', 'analyzer': 'standard'},
+                'geoLocation': {'type': 'geo_point'},
+                'phoneNumber': {'type': 'keyword'},
+                'pinCode': {'type': 'keyword'},
+                'hotelWebsiteUrl': {'type': 'keyword'}
+            }
+        }
     }
 }
 

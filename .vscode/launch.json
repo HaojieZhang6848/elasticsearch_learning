@@ -22,11 +22,44 @@
             },
             "cwd": "${workspaceFolder}",
         },
-         {
+        {
             "name": "delete_documents",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/code/delete_documents.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/code"
+            },
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "query_documents",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/code/query_documents.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/code"
+            },
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "agg_documents",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/code/agg_documents.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/code"
+            },
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "modify_documents",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/code/modify_documents.py",
             "console": "integratedTerminal",
             "env": {
                 "PYTHONPATH": "${workspaceFolder}/code"
